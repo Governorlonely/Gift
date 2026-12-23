@@ -261,7 +261,7 @@ body {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  display: grid;
+  display: none;
   place-items: center;
   font-size: 14px;
   background: var(--glass-bg);
@@ -271,6 +271,7 @@ body {
   -webkit-backdrop-filter: blur(10px);
   z-index: 4;
 }
+.bauble.locked .lock-badge { display: grid; }
 
 /* Текущий уровень: пульсирующее кольцо + подпись */
 .current .bauble {
@@ -295,17 +296,24 @@ body {
   50%      { transform: translateY(-5px); }
 }
 
+/* Подпись текущего (доступного) уровня: висит под шаром,
+   не двигая сугроб и остальные шары */
 .next-label {
-  margin-top: 10px;
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
   padding: 4px 12px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
   color: #b45a68;
   letter-spacing: 0.04em;
-  position: relative;
+  white-space: nowrap;
   z-index: 3;
 }
+.level-wrap.current .next-label { display: inline-block; }
 
 /* ---------- Декорации карты ---------- */
 
