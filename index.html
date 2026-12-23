@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Рождественские загадки — Уровни</title>
+  <link rel="stylesheet" href="style.css?v=11" />
+</head>
+<body>
+  <div class="page">
+    <!-- Заголовок -->
+    <section class="title-card glass-card">
+      <p class="title-kicker">зимняя игра</p>
+      <h1>Рождественские<br />загадки</h1>
+      <p class="title-sub">7 уровней · открывай шары-ёлочные игрушки<br />и доходи до финала</p>
+    </section>
+
+    <!-- Карта уровней -->
+    <main class="map" aria-label="Карта уровней">
+      <!-- Следы от 1-го уровня вверх к 7-му: линию ведёт script.js по этому маршруту -->
+      <svg class="path-svg" viewBox="0 0 400 1020" preserveAspectRatio="none" aria-hidden="true">
+        <path id="trailPath" d="M168 925
+                 C 185 850, 205 790, 192 730
+                 C 180 665, 305 650, 324 540
+                 C 335 475, 285 455, 215 460
+                 C 160 464, 100 458, 92 442
+                 C 90 380, 145 330, 148 240
+                 C 148 175, 208 145, 256 138"
+              fill="none" />
+      </svg>
+
+      <!-- Декорации -->
+      <span class="decor tree tree-1" aria-hidden="true">🎄</span>
+      <span class="decor tree tree-2" aria-hidden="true">🌲</span>
+      <span class="decor tree tree-3" aria-hidden="true">🎄</span>
+      <span class="decor gift" aria-hidden="true">🎁</span>
+      <span class="decor snowflake sf-1" aria-hidden="true">❄</span>
+      <span class="decor snowflake sf-2" aria-hidden="true">❄</span>
+      <span class="decor snowflake sf-3" aria-hidden="true">❄</span>
+      <span class="decor candy" aria-hidden="true">🍬</span>
+
+      <!-- Уровень 7 (+ большой подарок вплотную к шару) -->
+      <div class="level-wrap lv7">
+        <span class="big-gift" aria-hidden="true">
+          <svg viewBox="0 0 120 116" width="112" height="108" role="img" aria-label="">
+            <ellipse cx="37" cy="23" rx="20" ry="12" transform="rotate(-24 37 23)" fill="none" stroke="#d97b8a" stroke-width="8"/>
+            <ellipse cx="83" cy="23" rx="20" ry="12" transform="rotate(24 83 23)" fill="none" stroke="#d97b8a" stroke-width="8"/>
+            <circle cx="60" cy="25" r="8.5" fill="#bd5566"/>
+            <rect x="17" y="34" width="86" height="19" rx="7" fill="#da7f8d"/>
+            <rect x="17" y="47" width="86" height="6" fill="#c96a79"/>
+            <rect x="52" y="34" width="16" height="19" fill="#f0d29a"/>
+            <path d="M24 58 Q24 53 30 53 L90 53 Q96 53 96 58 L96 100 Q96 109 87 109 L33 109 Q24 109 24 100 Z" fill="#cd6576"/>
+            <rect x="52" y="53" width="16" height="56" fill="#f0d29a"/>
+            <rect x="30" y="60" width="9" height="38" rx="4.5" fill="#ffffff" opacity="0.18"/>
+          </svg>
+        </span>
+        <button class="bauble red" type="button" aria-label="Уровень 7, играть" data-level="7">
+          <span class="cap"></span><span class="num">7</span>
+          <span class="done-badge">✓</span>
+        </button>
+      </div>
+
+      <!-- Уровень 6 -->
+      <div class="level-wrap lv6">
+        <button class="bauble green" type="button" aria-label="Уровень 6, играть" data-level="6">
+          <span class="cap"></span><span class="num">6</span>
+          <span class="done-badge">✓</span>
+        </button>
+      </div>
+
+      <!-- Уровень 5 — следующий / текущий -->
+      <div class="level-wrap lv5 current">
+        <button class="bauble red" type="button" aria-label="Уровень 5, играть" data-level="5">
+          <span class="cap"></span><span class="num">5</span>
+          <span class="done-badge">✓</span>
+        </button>
+        <span class="next-label glass-pill">следующий</span>
+      </div>
+
+      <!-- Уровень 4 -->
+      <div class="level-wrap lv4">
+        <button class="bauble gold" type="button" aria-label="Уровень 4, играть" data-level="4">
+          <span class="cap"></span><span class="num">4</span>
+          <span class="done-badge">✓</span>
+        </button>
+      </div>
+
+      <!-- Уровень 3 -->
+      <div class="level-wrap lv3">
+        <button class="bauble green" type="button" aria-label="Уровень 3, играть" data-level="3">
+          <span class="cap"></span><span class="num">3</span>
+          <span class="done-badge">✓</span>
+        </button>
+      </div>
+
+      <!-- Уровень 2 -->
+      <div class="level-wrap lv2">
+        <button class="bauble gold" type="button" aria-label="Уровень 2, играть" data-level="2">
+          <span class="cap"></span><span class="num">2</span>
+          <span class="done-badge">✓</span>
+        </button>
+      </div>
+
+      <!-- Уровень 1 -->
+      <div class="level-wrap lv1">
+        <button class="bauble red" type="button" aria-label="Уровень 1, играть" data-level="1">
+          <span class="cap"></span><span class="num">1</span>
+          <span class="done-badge">✓</span>
+        </button>
+      </div>
+
+      <p class="map-footer">❄ &nbsp;старт&nbsp; ❄</p>
+    </main>
+  </div>
+
+  <!-- Экран вопроса (уровни 1–2; вопросы задаёт script.js) -->
+  <div class="quiz-overlay" id="quizOverlay" aria-hidden="true">
+    <div class="quiz-backdrop" data-close></div>
+    <section class="quiz-card" role="dialog" aria-modal="true" aria-labelledby="quizQuestion">
+      <button class="quiz-close" type="button" data-close aria-label="Закрыть">✕</button>
+
+      <div class="bauble red quiz-bauble" id="quizBauble" aria-hidden="true">
+        <span class="cap"></span><span class="num" id="quizBaubleNum">1</span>
+      </div>
+
+      <p class="quiz-kicker" id="quizKicker">Уровень 1</p>
+      <h2 class="quiz-question" id="quizQuestion">Когда был первый поцелуй?</h2>
+
+      <div class="quiz-options" id="quizOptions"></div>
+
+      <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+      <button class="quiz-done" type="button" id="quizDone" data-close>К уровням</button>
+    </section>
+  </div>
+
+  <!-- Экран уровня 7: отгадай слово по первым буквам ответов -->
+  <div class="quiz-overlay puzzle-overlay" id="puzzleOverlay" aria-hidden="true">
+    <div class="quiz-backdrop" data-close-puzzle></div>
+    <section class="quiz-card puzzle-card" role="dialog" aria-modal="true" aria-labelledby="puzzleTitle">
+      <button class="quiz-close" type="button" data-close-puzzle aria-label="Закрыть">✕</button>
+
+      <div class="bauble red quiz-bauble" aria-hidden="true">
+        <span class="cap"></span><span class="num">7</span>
+      </div>
+
+      <p class="quiz-kicker">Уровень 7 · особый</p>
+      <h2 class="puzzle-title" id="puzzleTitle">Отгадай слово</h2>
+      <p class="puzzle-sub">Отвечай на вопросы ниже — первая буква каждого верного ответа откроет букву в слове</p>
+
+      <div class="word-slots" id="wordSlots" aria-label="Загаданное слово"></div>
+      <p class="puzzle-progress" id="puzzleProgress">Открыто букв: 0 из 14</p>
+
+      <div class="puzzle-list" id="puzzleList"></div>
+
+      <div class="puzzle-final" id="puzzleFinal">
+        <p class="puzzle-final-word"><strong>Артиллерийская 🎉</strong></p>
+        <p class="puzzle-final-text"><strong>Слово отгадано полностью — подарок ждёт тебя прямо там!</strong></p>
+        <button class="quiz-done show" type="button" data-close-puzzle>К уровням</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js?v=10"></script>
+</body>
+</html>
