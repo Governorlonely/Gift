@@ -78,6 +78,53 @@
   path.style.display = "none";
 })();
 
+/* ---------- Цепочка уровней: следующий открыт после предыдущего ----------
+   Уровень доступен, если он пройден, первый, либо пройден предыдущий.
+   Текущим считается первый доступный непройденный уровень. */
+window.GiftGate = (function () {
+  function readSolved() {
+    var set = {};
+    try {
+      var raw = localStorage.getItem("gift-solved-levels");
+      if (raw) JSON.parse(raw).forEach(function (n) { set[n] = true; });
+      if (localStorage.getItem("gift-level1-solved") === "1") set[1] = true;
+      var prog = localStorage.getItem("gift-level7-progress");
+      if (prog && JSON.parse(prog).length >= 14) set[7] = true;
+    } catch (e) { /* без сохранения */ }
+    return set;
+  }
+
+  function isUnlocked(level, solved) {
+    return !!solved[level] || level === 1 || !!solved[level - 1];
+  }
+
+  function apply(solved) {
+    var currentLevel = null;
+    for (var l = 1; l <= 7; l++) {
+      if (!solved[l] && isUnlocked(l, solved)) { currentLevel = l; break; }
+    }
+
+    document.querySelectorAll("[data-level]").forEach(function (btn) {
+      var level = Number(btn.dataset.level);
+      var unlocked = isUnlocked(level, solved);
+      btn.classList.toggle("locked", !unlocked);
+      btn.disabled = !unlocked;
+      btn.classList.toggle("done", !!solved[level]);
+      btn.setAttribute(
+        "aria-label",
+        "Уровень " + level + (unlocked ? ", играть" : ", закрыт")
+      );
+      var wrap = btn.closest(".level-wrap");
+      if (wrap) {
+        wrap.classList.toggle("solved", !!solved[level]);
+        wrap.classList.toggle("current", level === currentLevel);
+      }
+    });
+  }
+
+  return { readSolved: readSolved, apply: apply };
+})();
+
 /* ---------- Вопросы уровней ----------
    Новый уровень = одна строка в LEVELS + data-level на шаре карты. */
 (function () {
@@ -202,6 +249,7 @@
           var wrap = mapBtn.closest(".level-wrap");
           if (wrap) wrap.classList.add("solved");
         }
+        if (window.GiftGate) GiftGate.apply(solvedLevels);
         showSolved(data);
       } else {
         // несколько правильных ответов: отмечаем по одному
@@ -281,8 +329,12 @@
       var wrap = btn.closest(".level-wrap");
       if (wrap) wrap.classList.add("solved");
     }
-    btn.addEventListener("click", function () { openQuiz(level); });
+    btn.addEventListener("click", function () {
+      if (btn.classList.contains("locked")) return;
+      openQuiz(level);
+    });
   });
+  if (window.GiftGate) GiftGate.apply(solvedLevels);
 
   overlay.querySelectorAll("[data-close]").forEach(function (el) {
     el.addEventListener("click", closeQuiz);
@@ -380,6 +432,7 @@
       var wrap = mapBtn.closest(".level-wrap");
       if (wrap) wrap.classList.add("solved");
     }
+    if (window.GiftGate) GiftGate.apply(GiftGate.readSolved());
     if (card.scrollTo) card.scrollTo({ top: card.scrollHeight, behavior: "smooth" });
   }
 
@@ -506,7 +559,12 @@
     document.body.style.overflow = "";
   }
 
-  if (mapBtn) mapBtn.addEventListener("click", openPuzzle);
+  if (mapBtn) {
+    mapBtn.addEventListener("click", function () {
+      if (mapBtn.classList.contains("locked")) return;
+      openPuzzle();
+    });
+  }
   overlay.querySelectorAll("[data-close-puzzle]").forEach(function (el) {
     el.addEventListener("click", closePuzzle);
   });
@@ -515,4 +573,5 @@
   });
 
   build();
+  if (window.GiftGate) GiftGate.apply(GiftGate.readSolved());
 })();

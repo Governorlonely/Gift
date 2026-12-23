@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Рождественские загадки — Уровни</title>
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
   <div class="page">
@@ -54,51 +54,62 @@
             <rect x="30" y="60" width="9" height="38" rx="4.5" fill="#ffffff" opacity="0.18"/>
           </svg>
         </span>
-        <button class="bauble red" type="button" aria-label="Уровень 7, играть" data-level="7">
+        <button class="bauble red locked" type="button" aria-label="Уровень 7, играть" data-level="7" disabled>
           <span class="cap"></span><span class="num">7</span>
           <span class="done-badge">✓</span>
+          <span class="lock-badge">🔒</span>
         </button>
+        <span class="next-label glass-pill">играть</span>
       </div>
 
       <!-- Уровень 6 -->
       <div class="level-wrap lv6">
-        <button class="bauble green" type="button" aria-label="Уровень 6, играть" data-level="6">
+        <button class="bauble green locked" type="button" aria-label="Уровень 6, играть" data-level="6" disabled>
           <span class="cap"></span><span class="num">6</span>
           <span class="done-badge">✓</span>
+          <span class="lock-badge">🔒</span>
         </button>
+        <span class="next-label glass-pill">играть</span>
       </div>
 
       <!-- Уровень 5 — следующий / текущий -->
-      <div class="level-wrap lv5 current">
-        <button class="bauble red" type="button" aria-label="Уровень 5, играть" data-level="5">
+      <div class="level-wrap lv5">
+        <button class="bauble red locked" type="button" aria-label="Уровень 5, играть" data-level="5" disabled>
           <span class="cap"></span><span class="num">5</span>
           <span class="done-badge">✓</span>
+          <span class="lock-badge">🔒</span>
         </button>
-        <span class="next-label glass-pill">следующий</span>
+        <span class="next-label glass-pill">играть</span>
       </div>
 
       <!-- Уровень 4 -->
       <div class="level-wrap lv4">
-        <button class="bauble gold" type="button" aria-label="Уровень 4, играть" data-level="4">
+        <button class="bauble gold locked" type="button" aria-label="Уровень 4, играть" data-level="4" disabled>
           <span class="cap"></span><span class="num">4</span>
           <span class="done-badge">✓</span>
+          <span class="lock-badge">🔒</span>
         </button>
+        <span class="next-label glass-pill">играть</span>
       </div>
 
       <!-- Уровень 3 -->
       <div class="level-wrap lv3">
-        <button class="bauble green" type="button" aria-label="Уровень 3, играть" data-level="3">
+        <button class="bauble green locked" type="button" aria-label="Уровень 3, играть" data-level="3" disabled>
           <span class="cap"></span><span class="num">3</span>
           <span class="done-badge">✓</span>
+          <span class="lock-badge">🔒</span>
         </button>
+        <span class="next-label glass-pill">играть</span>
       </div>
 
       <!-- Уровень 2 -->
       <div class="level-wrap lv2">
-        <button class="bauble gold" type="button" aria-label="Уровень 2, играть" data-level="2">
+        <button class="bauble gold locked" type="button" aria-label="Уровень 2, играть" data-level="2" disabled>
           <span class="cap"></span><span class="num">2</span>
           <span class="done-badge">✓</span>
+          <span class="lock-badge">🔒</span>
         </button>
+        <span class="next-label glass-pill">играть</span>
       </div>
 
       <!-- Уровень 1 -->
@@ -106,7 +117,9 @@
         <button class="bauble red" type="button" aria-label="Уровень 1, играть" data-level="1">
           <span class="cap"></span><span class="num">1</span>
           <span class="done-badge">✓</span>
+          <span class="lock-badge">🔒</span>
         </button>
+        <span class="next-label glass-pill">играть</span>
       </div>
 
       <p class="map-footer">❄ &nbsp;старт&nbsp; ❄</p>
@@ -160,6 +173,6 @@
     </section>
   </div>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
