@@ -1,0 +1,806 @@
+/* ============================================================
+   Рождественские загадки — страница уровней
+   Стиль: iOS «стекло» (glassmorphism) на белом фоне,
+   кнопки уровней — ёлочные шары.
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",
+          Roboto, "Helvetica Neue", Arial, sans-serif;
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 8px 32px rgba(120, 150, 200, 0.16),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --ink: #2b3448;
+}
+
+html {
+  font-family: var(--font);
+}
+
+body {
+  min-height: 100vh;
+  /* Белый фон + очень нежные цветные пятна под «стеклом» */
+  background:
+    radial-gradient(420px 340px at 12% 8%,  rgba(194, 222, 250, 0.32), transparent 70%),
+    radial-gradient(460px 380px at 88% 22%, rgba(252, 235, 214, 0.42), transparent 70%),
+    radial-gradient(520px 460px at 50% 92%, rgba(216, 242, 224, 0.36), transparent 70%),
+    #ffffff;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+.page {
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 26px 16px 40px;
+  position: relative;
+}
+
+/* ---------- Стеклянные элементы (iOS) ---------- */
+
+.glass-pill,
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+}
+
+/* ---------- Заголовок ---------- */
+
+.title-card {
+  border-radius: 30px;
+  padding: 20px 22px 18px;
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+
+.title-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b45a68;
+  margin-bottom: 6px;
+}
+
+.title-card h1 {
+  font-size: 32px;
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #3d4f6e, #222f47);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.title-sub {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #75829a;
+  font-weight: 500;
+}
+
+/* ---------- Карта уровней ---------- */
+
+.map {
+  position: relative;
+  height: 1020px;
+  margin-top: 10px;
+}
+
+/* Следы по снегу между уровнями (ставит script.js) */
+.path-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+/* Форму и цвет отпечатков обуви задаёт script.js (атрибуты SVG) */
+
+/* Снежные сугробы под уровнями */
+.level-wrap::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -16px;
+  transform: translateX(-50%);
+  width: 132px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #ffffff 55%, rgba(228, 239, 252, 0.9) 100%);
+  border: 1px solid rgba(190, 212, 240, 0.55);
+  box-shadow: 0 10px 22px rgba(140, 170, 215, 0.16),
+              inset 0 -6px 12px rgba(170, 200, 240, 0.22);
+  z-index: 0;
+}
+
+.level-wrap {
+  position: absolute;
+  transform: translate(-50%, 0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+}
+
+/* Позиции — змейкой снизу вверх */
+.lv1 { left: 42%; top: 86%; }
+.lv2 { left: 48%; top: 67%; }
+.lv3 { left: 81%; top: 48%; }
+.lv4 { left: 53%; top: 41%; }
+.lv5 { left: 23%; top: 39%; }
+.lv6 { left: 37%; top: 19%; }
+.lv7 { left: 64%; top: 9%; }
+
+/* ---------- Кнопка-уровень: ёлочный шар ---------- */
+
+.bauble {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  font-family: var(--font);
+  transition: transform 0.15s ease;
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 255, 255, 0.22),
+    inset -10px -12px 22px rgba(60, 40, 60, 0.18),
+    inset 6px 8px 16px rgba(255, 255, 255, 0.55),
+    0 12px 24px rgba(120, 140, 175, 0.3);
+}
+/* Блик */
+.bauble::after {
+  content: "";
+  position: absolute;
+  top: 12%;
+  left: 14%;
+  width: 34%;
+  height: 24%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%);
+  transform: rotate(-24deg);
+  pointer-events: none;
+}
+.bauble:active:not(:disabled) { transform: scale(0.92); }
+
+/* Крышечка шара сверху — мягкое шампань-золото */
+.cap {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 13px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, #ffe29a, #eeb94f 55%, #c07f13);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 2px rgba(90, 70, 30, 0.25);
+  z-index: 3;
+}
+.cap::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2.5px solid #d9a441;
+  background: transparent;
+}
+
+.bauble .num {
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow:
+    0 1px 0 rgba(80, 20, 30, 0.35),
+    0 2px 4px rgba(80, 20, 30, 0.4),
+    0 0 6px rgba(80, 20, 30, 0.25);
+  line-height: 1;
+}
+
+/* Цвета шаров — яркая рождественская палитра с узорами:
+   красный в горошек, золотой в горошек и полоски, зелёный в горошек */
+.bauble.red {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.38) 2.2px, transparent 2.7px) 0 0 / 14px 14px,
+    radial-gradient(rgba(255, 214, 120, 0.55) 1.7px, transparent 2.2px) 7px 7px / 14px 14px,
+    radial-gradient(circle at 32% 28%, #ffa3ae, #f4485c 42%, #dd2440 72%, #b8122e);
+}
+.bauble.gold {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.45) 2.2px, transparent 2.7px) 0 0 / 14px 14px,
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.12) 0 6px, transparent 6px 13px),
+    radial-gradient(circle at 32% 28%, #ffe9a3, #ffc93c 42%, #ffab00 72%, #e07f00);
+}
+.bauble.green {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.36) 2.2px, transparent 2.7px) 0 0 / 14px 14px,
+    radial-gradient(rgba(255, 230, 150, 0.5) 1.7px, transparent 2.2px) 7px 7px / 14px 14px,
+    radial-gradient(circle at 32% 28%, #93edb0, #3ecf74 42%, #1db954 72%, #0f8f3e);
+}
+/* Закрытые уровни — морозное «стекло» с лёгким снежным узором */
+.bauble.locked {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.55) 2px, transparent 2.5px) 0 0 / 14px 14px,
+    radial-gradient(circle at 32% 28%, #f2f7fb, #cfe0ef 48%, #a9c2da 78%, #8ba9c4);
+  cursor: default;
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 255, 255, 0.3),
+    inset -8px -10px 20px rgba(80, 100, 130, 0.14),
+    inset 5px 7px 14px rgba(255, 255, 255, 0.7),
+    0 10px 20px rgba(120, 150, 180, 0.24);
+}
+.bauble.locked .num {
+  color: rgba(76, 98, 124, 0.92);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+.bauble.locked .cap { filter: saturate(0.45) brightness(1.02); }
+
+.lock-badge {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 4;
+}
+
+/* Текущий уровень: пульсирующее кольцо + подпись */
+.current .bauble {
+  animation: bob 1.8s ease-in-out infinite;
+}
+.current .bauble::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 3px solid rgba(244, 72, 92, 0.55);
+  animation: pulse 1.8s ease-out infinite;
+}
+
+@keyframes pulse {
+  0%   { transform: scale(0.92); opacity: 0.9; }
+  70%  { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+.next-label {
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #b45a68;
+  letter-spacing: 0.04em;
+  position: relative;
+  z-index: 3;
+}
+
+/* ---------- Декорации карты ---------- */
+
+.decor { position: absolute; z-index: 2; pointer-events: none; }
+
+.tree { font-size: 46px; filter: drop-shadow(0 6px 8px rgba(90, 130, 170, 0.28)); }
+.tree-1 { left: 4%;  top: 58%; font-size: 52px; }
+.tree-2 { left: 82%; top: 24%; }
+.tree-3 { left: 68%; top: 72%; font-size: 40px; }
+
+.gift { left: 10%; top: 88%; font-size: 44px; filter: drop-shadow(0 6px 8px rgba(90, 130, 170, 0.28)); }
+
+/* Большой подарок вплотную к 7-му уровню: живёт внутри .lv7,
+   поэтому всегда рядом с шаром и слегка за ним (z-index ниже кнопки) */
+.big-gift {
+  position: absolute;
+  left: calc(100% - 18px);
+  top: 14px;
+  width: 112px;
+  line-height: 1;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 14px rgba(90, 130, 170, 0.32));
+  animation: gift-bob 2.8s ease-in-out infinite;
+}
+.big-gift svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@keyframes gift-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-6px) rotate(2deg); }
+}
+
+.candy { left: 76%; top: 58%; font-size: 26px; }
+
+.snowflake { color: #c3dcf5; line-height: 1; }
+.sf-1 { left: 12%; top: 12%; font-size: 30px; }
+.sf-2 { left: 54%; top: 4%;  font-size: 20px; }
+.sf-3 { left: 55%; top: 30%; font-size: 20px; opacity: 0.8; }
+
+.map-footer {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #aab9d1;
+  z-index: 2;
+}
+
+/* Значок «пройдено» на шаре уровня */
+.done-badge {
+  display: none;
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(180deg, #3ecf74, #11994d);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 10px rgba(17, 153, 77, 0.4);
+  z-index: 4;
+}
+.bauble.done .done-badge { display: grid; }
+
+/* ---------- Экран вопроса (уровень 1) ---------- */
+
+.quiz-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  visibility: hidden;
+  transition: visibility 0s linear 0.3s;
+}
+.quiz-overlay.open {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.quiz-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(43, 56, 82, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.quiz-overlay.open .quiz-backdrop { opacity: 1; }
+
+.quiz-card {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  border-radius: 32px;
+  padding: 28px 22px 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 60px rgba(70, 90, 130, 0.28),
+              inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(22px) saturate(1.6);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  opacity: 0;
+  transform: translateY(18px) scale(0.95);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.quiz-overlay.open .quiz-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.quiz-card.shake { animation: shake 0.4s ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-9px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(4px); }
+}
+
+.quiz-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  font-size: 15px;
+  font-weight: 700;
+  color: #66779a;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.quiz-close:active { transform: scale(0.9); }
+
+.quiz-bauble {
+  width: 64px;
+  height: 64px;
+  margin: 2px auto 4px;
+  cursor: default;
+}
+.quiz-bauble .num { font-size: 27px; }
+
+.quiz-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b45a68;
+  margin-top: 10px;
+}
+
+.quiz-question {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #26334d;
+  margin: 6px 0 20px;
+  line-height: 1.25;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(190, 205, 230, 0.75);
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 4px 14px rgba(130, 155, 195, 0.12),
+              inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  font-family: var(--font);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.2s ease;
+}
+.quiz-option:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(244, 72, 92, 0.55);
+}
+.quiz-option:active:not(:disabled) { transform: scale(0.98); }
+
+.opt-num {
+  flex: 0 0 auto;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  box-shadow: inset -3px -4px 7px rgba(0, 0, 0, 0.16),
+              inset 2px 3px 6px rgba(255, 255, 255, 0.45);
+}
+.quiz-option:nth-child(1) .opt-num { background: radial-gradient(circle at 35% 30%, #ff8a99, #dd2440); }
+.quiz-option:nth-child(2) .opt-num { background: radial-gradient(circle at 35% 30%, #ffd76e, #f09c00); }
+.quiz-option:nth-child(3) .opt-num { background: radial-gradient(circle at 35% 30%, #6fe598, #17a84e); }
+.quiz-option:nth-child(4) .opt-num { background: radial-gradient(circle at 35% 30%, #9fc6ee, #5b93cf); }
+
+/* Неверный ответ */
+.quiz-option.wrong {
+  background: rgba(244, 72, 92, 0.13);
+  border-color: #f4485c;
+  color: #b8122e;
+  opacity: 0.62;
+}
+.quiz-option.wrong .opt-num { background: radial-gradient(circle at 35% 30%, #ff8a99, #c81e36); }
+
+/* Верный ответ */
+.quiz-option.correct {
+  background: rgba(29, 185, 84, 0.16);
+  border-color: #1db954;
+  color: #0d7a38;
+  animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.quiz-option.correct .opt-num { background: radial-gradient(circle at 35% 30%, #6fe598, #11994d); }
+.quiz-option.correct::after {
+  content: "✓";
+  margin-left: auto;
+  font-size: 21px;
+  font-weight: 800;
+  color: #11994d;
+}
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+.quiz-option:disabled { cursor: default; }
+
+.quiz-feedback {
+  min-height: 24px;
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.quiz-feedback.try { color: #d6334c; }
+.quiz-feedback.ok { color: #11994d; }
+.quiz-feedback.hint { color: #9a7b24; }
+
+/* У пройденного 5-го уровня подпись «следующий» больше не нужна */
+.level-wrap.solved .next-label { display: none; }
+
+.quiz-done {
+  display: none;
+  margin-top: 8px;
+  padding: 13px 32px;
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(180deg, #f4485c, #c81e36);
+  box-shadow: 0 10px 22px rgba(200, 30, 54, 0.35),
+              inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.quiz-done.show { display: inline-block; }
+.quiz-done:active { transform: scale(0.95); }
+
+/* ---------- Уровень 7: отгадай слово ---------- */
+
+.puzzle-card {
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.puzzle-title {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #26334d;
+  margin: 6px 0 4px;
+}
+
+.puzzle-sub {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #75829a;
+  font-weight: 500;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+/* Поля букв загаданного слова */
+.word-slots {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  max-width: 340px;
+  margin: 18px auto 8px;
+}
+
+.word-slot {
+  aspect-ratio: 1;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px dashed rgba(165, 185, 215, 0.9);
+  color: #b6c6dd;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.word-slot.open {
+  background: linear-gradient(180deg, #ffe29a, #f2c14e);
+  border: 1.5px solid #d9a441;
+  color: #8a5a12;
+  box-shadow: 0 5px 12px rgba(217, 164, 65, 0.4),
+              inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.puzzle-progress {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #9a7b24;
+  text-transform: uppercase;
+}
+
+/* Список из 14 вопросов */
+.puzzle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+  text-align: left;
+}
+
+.puzzle-q {
+  border: 1.5px solid rgba(190, 205, 230, 0.75);
+  background: rgba(255, 255, 255, 0.62);
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 0 4px 14px rgba(130, 155, 195, 0.1);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.puzzle-q.solved {
+  border-color: #1db954;
+  background: rgba(29, 185, 84, 0.11);
+}
+.puzzle-q.shake { animation: shake 0.4s ease; }
+
+.pq-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.pq-num {
+  flex: 0 0 auto;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  background: radial-gradient(circle at 35% 30%, #ff8a99, #dd2440);
+  box-shadow: inset -2px -3px 6px rgba(0, 0, 0, 0.16),
+              inset 2px 3px 5px rgba(255, 255, 255, 0.45);
+}
+.puzzle-q.solved .pq-num {
+  background: radial-gradient(circle at 35% 30%, #6fe598, #11994d);
+}
+
+.pq-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 11px;
+}
+
+.pq-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(190, 205, 230, 0.9);
+  background: #fff;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.pq-input:focus {
+  border-color: #f4485c;
+  box-shadow: 0 0 0 3px rgba(244, 72, 92, 0.15);
+}
+.puzzle-q.solved .pq-input {
+  color: #0d7a38;
+  background: rgba(29, 185, 84, 0.07);
+  border-color: rgba(29, 185, 84, 0.5);
+}
+
+.pq-check {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  font-size: 19px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(180deg, #f4485c, #c81e36);
+  box-shadow: 0 6px 14px rgba(200, 30, 54, 0.32),
+              inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.pq-check:active:not(:disabled) { transform: scale(0.9); }
+.pq-check:disabled { cursor: default; }
+.puzzle-q.solved .pq-check {
+  background: linear-gradient(180deg, #3ecf74, #11994d);
+}
+
+.pq-feedback {
+  min-height: 19px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.pq-feedback.try { color: #d6334c; }
+.pq-feedback.ok { color: #11994d; }
+
+/* Финал уровня 7 */
+.puzzle-final { display: none; padding: 20px 4px 2px; }
+.puzzle-final.show { display: block; }
+
+.puzzle-final-word {
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(180deg, #c8152f, #e07f00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.puzzle-final-text {
+  margin: 8px 0 14px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #5f6f8c;
+  line-height: 1.45;
+}
+
+/* Маленькие экраны: шары чуть меньше */
+@media (max-width: 380px) {
+  .bauble { width: 78px; height: 78px; }
+  .bauble .num { font-size: 32px; }
+  .title-card h1 { font-size: 28px; }
+  .big-gift { width: 90px; top: 18px; left: calc(100% - 14px); }
+}
